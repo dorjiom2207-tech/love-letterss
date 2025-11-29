@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Floating Love Notes 💌✨</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: linear-gradient(180deg, #ffe9f3, #fff7ff, #e8f3ff);
+        font-family: "Poppins", sans-serif;
+    }
+
+    /* Message Box */
+    #noteBox {
+        position: absolute;
+        width: 100%;
+        top: 15%;
+        text-align: center;
+        font-size: 30px;
+        color: #ff92ca;
+        font-weight: 600;
+        text-shadow: 0 0 12px #ffcae8;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        pointer-events: none;
+    }
+
+    /* Floating heart styles */
+    .heart, .envelope, .sparkle, .cloud, .star {
+        position: absolute;
+        animation-timing-function: linear;
+    }
+
+    .heart {
+        font-size: 20px;
+        color: #ffb6d9;
+        opacity: 0.75;
+        animation: floatUp 7s infinite;
+    }
+
+    .envelope {
+        font-size: 22px;
+        animation: floatUpSlow 12s infinite;
+        opacity: 0.9;
+    }
+
+    .sparkle {
+        font-size: 12px;
+        animation: twinkle 2s infinite;
+        color: #ffdfff;
+        opacity: 0.7;
+    }
+
+    .cloud {
+        font-size: 60px;
+        opacity: 0.2;
+        animation: cloudDrift 40s linear infinite;
+    }
+
+    .star {
+        font-size: 14px;
+        color: #ffffff;
+        opacity: 0.6;
+        animation: twinkle 3s infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); }
+        100% { transform: translateY(-120vh) scale(1.4); opacity: 0; }
+    }
+
+    @keyframes floatUpSlow {
+        0% { transform: translateY(0) scale(1); }
+        100% { transform: translateY(-130vh) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes twinkle {
+        0%, 100% { opacity: 0.2; }
+        50% { opacity: 1; }
+    }
+
+    @keyframes cloudDrift {
+        0% { transform: translateX(-200px); }
+        100% { transform: translateX(120vw); }
+    }
+</style>
+</head>
+
+<body>
+
+<div id="noteBox"></div>
+
+<script>
+/* 30+ SOFT PASTEL LOVE NOTES */
+const loveNotes = [
+    "💌 Eat well today, okay?",
+    "💗 You deserve every gentle moment.",
+    "🌸 I hope you smile the whole day.",
+    "✨ You make things feel lighter.",
+    "☁ The world feels softer with you in it.",
+    "💞 I wish I could hold your hand.",
+    "🐻 You’re someone worth protecting.",
+    "🌙 I hope tonight feels peaceful for you.",
+    "🤍 You make life feel warm.",
+    "🍓 You're sweet in the softest way.",
+    "💖 If I could, I'd hug you tight.",
+    "🩷 Someone cares about you a lot… me.",
+    "🌷 You make everything bloom a little more.",
+    "💫 I hope your day feels gentle.",
+    "🍯 You’re warm like honey.",
+    "💝 You deserve soft love.",
+    "🌈 Your presence feels like calm sunshine.",
+    "🪽 Your heart is beautiful.",
+    "⭐ You shine without trying.",
+    "🧸 I hope you feel safe today.",
+    "💐 Someone thinks of you kindly.",
+    "🎀 You’re quietly special.",
+    "💞 I wish I could see your smile.",
+    "🌙 I hope you sleep peacefully tonight.",
+    "🍃 Breathe, you’re doing well.",
+    "🤍 You matter so much.",
+    "💌 Someone out there wants you happy.",
+    "✨ I hope today feels gentle on your heart.",
+    "🌟 You’re a soft star in a loud world.",
+    "🫶 I’m proud of you—always."
+];
+
+const noteBox = document.getElementById("noteBox");
+
+/* Show random pastel love note */
+function showNote() {
+    noteBox.innerText = loveNotes[Math.floor(Math.random() * loveNotes.length)];
+    noteBox.style.opacity = 1;
+    setTimeout(() => noteBox.style.opacity = 0, 3000);
+}
+
+document.addEventListener("click", showNote);
+setInterval(showNote, 5000);
+
+/* Floating hearts */
+function makeHeart() {
+    const h = document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML = "💗";
+    h.style.left = Math.random() * window.innerWidth + "px";
+    h.style.bottom = "-20px";
+    h.style.fontSize = 14 + Math.random() * 20 + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+}
+setInterval(makeHeart, 300);
+
+/* Floating envelopes */
+function makeEnvelope() {
+    const e = document.createElement("div");
+    e.classList.add("envelope");
+    e.innerHTML = "💌";
+    e.style.left = Math.random() * window.innerWidth + "px";
+    e.style.bottom = "-40px";
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 12000);
+}
+setInterval(makeEnvelope, 2000);
+
+/* Sparkles */
+function makeSparkle() {
+    const s = document.createElement("div");
+    s.classList.add("sparkle");
+    s.innerHTML = "✦";
+    s.style.left = Math.random() * window.innerWidth + "px";
+    s.style.top = Math.random() * window.innerHeight + "px";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 2500);
+}
+setInterval(makeSparkle, 150);
+
+/* Stars */
+function makeStar() {
+    const st = document.createElement("div");
+    st.classList.add("star");
+    st.innerHTML = "✧";
+    st.style.left = Math.random() * window.innerWidth + "px";
+    st.style.top = Math.random() * window.innerHeight + "px";
+    document.body.appendChild(st);
+    setTimeout(() => st.remove(), 3000);
+}
+setInterval(makeStar, 600);
+
+/* Clouds drifting */
+function makeCloud() {
+    const c = document.createElement("div");
+    c.classList.add("cloud");
+    c.innerHTML = "☁";
+    c.style.top = Math.random() * window.innerHeight * 0.7 + "px";
+    c.style.left = "-150px";
+    c.style.opacity = 0.15 + Math.random() * 0.1;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 40000);
+}
+setInterval(makeCloud, 8000);
+</script>
+
+</body>
+</html>
